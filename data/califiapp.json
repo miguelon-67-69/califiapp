@@ -4,7 +4,8 @@
     "ana lópez",
     "Carla Ruiz",
     "Beto Díaz",
-    "Dana Gil"
+    "Dana Gil",
+    "Miguel Angel"
   ],
   "calificaciones": {
     "Luis Pérez": [
@@ -31,6 +32,11 @@
       7.0,
       5.0,
       8.0
+    ],
+    "Miguel Angel": [
+      7.0,
+      5.0,
+      10.0
     ]
   }
 }

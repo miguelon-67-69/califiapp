@@ -71,6 +71,16 @@ def opcion_capturar():
             else:
                 parciales.append(calificacion)
         calificaciones[nombre] = parciales
+
+# Refactorización (Sprint 3): un solo lugar revisa si ya hay calificaciones.
+# Antes este aviso estaba copiado en 5 opciones.
+def sin_calificaciones():
+    if len(calificaciones) == 0:
+        print("\nPrimero captura calificaciones (opción 2).")
+        return True
+    return False
+
+
 # Refactorización (PG7): un solo lugar calcula los promedios del grupo.
 # Regresa una lista de parejas (nombre, promedio) de los alumnos
 # que ya tienen calificaciones. La usan HU-03 y HU-04.
@@ -85,8 +95,7 @@ def promedios_del_grupo():
 
 # HU-03 Calcular promedio y estatus
 def opcion_promedios():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     print("\nPROMEDIO Y ESTATUS")
     for nombre, promedio in promedios_del_grupo():
@@ -95,8 +104,7 @@ def opcion_promedios():
 
 # HU-04 Mostrar reporte del grupo
 def opcion_reporte():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     print("\nREPORTE DEL GRUPO")
     print("-" * 50)
@@ -153,8 +161,7 @@ def opcion_consultar():
 
 # HU-08 Ver alumnos en riesgo
 def opcion_riesgo():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     print("\nALUMNOS EN RIESGO (promedio menor a 6)")
     print("-" * 50)
@@ -169,8 +176,7 @@ def opcion_riesgo():
 
 # HU-09 Exportar el reporte a CSV
 def opcion_exportar():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     filas = filas_reporte(calificaciones)
     if exportar_csv(RUTA_REPORTE, ENCABEZADO_REPORTE, filas):
@@ -182,8 +188,7 @@ def opcion_exportar():
 
 # HU-10 Estadísticas del grupo
 def opcion_estadisticas():
-    if len(calificaciones) == 0:
-        print("\nPrimero captura calificaciones (opción 2).")
+    if sin_calificaciones():
         return
     datos = estadisticas(calificaciones)
     print("\nESTADÍSTICAS DEL GRUPO")
