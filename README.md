@@ -28,7 +28,50 @@ Tablero del proyecto: (https://github.com/users/miguelon-67-69/projects/1)
 | HU-07 | Guardar el grupo en data/califiapp.json y cargarlo al abrir | Terminada (Sprint 2) |
 | HU-08 | Ver alumnos en riesgo (promedio menor a 6), del más bajo al más alto | Terminada (Sprint 2) |
 
+
+## Requisitos
+
+- Windows 10 u 11 con **Python 3.10 o más reciente** (comprueba con `python --version`).
+- No necesita internet ni librerías externas: solo usa la biblioteca estándar de Python (`json`, `csv`, `os`, `sys`, `unittest`).
+- Excel (o cualquier hoja de cálculo) para abrir el reporte exportado.
+
+## Instalación paso a paso (en una computadora nueva)
+
+1. Copia la carpeta **califiapp** a **Documentos** (o extrae el ZIP ahí).
+2. Abre PowerShell **dentro de la carpeta califiapp**.
+3. Crea el entorno virtual (solo la primera vez):
+
+```
+python -m venv .venv
+```
+
+4. Actívalo. Si PowerShell dice que "la ejecución de scripts está deshabilitada", escribe primero la segunda línea:
+
+```
+.venv\Scripts\Activate.ps1
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Al activarlo, la línea empieza con **(.venv)**.
+
+5. Instala los requisitos (no descarga nada, pero deja el ritual listo para el futuro):
+
+```
+pip install -r requirements.txt
+```
 ## Cómo ejecutar
+
+```
+python src/main.py
+```
+
+Modo de práctica, con 8 alumnos de ejemplo y **sin guardar nada** (tus datos reales no se tocan):
+
+```
+python src/main.py --ejemplo
+```
+
+Si `python` no se reconoce, usa `py` en lugar de `python`.
 
 ## Sprint 1 (9 y 10 de noviembre de 2026)
 
