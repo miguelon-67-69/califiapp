@@ -22,9 +22,11 @@ from calificaciones import (LIMITE_ALUMNOS, registrar_alumno, validar_calificaci
                             promedio_grupal, lista_ordenada, linea_lista,
                             buscar_alumno,alumnos_sin_calificar,
                             alumnos_en_riesgo, ENCABEZADO_REPORTE, filas_reporte,
-                            estadisticas)
+                            estadisticas,corregir_calificacion)
 
 from almacen import RUTA_DATOS, guardar_datos, cargar_datos, RUTA_REPORTE, exportar_csv
+from almacen import RUTA_EJEMPLO
+import sys 
 
 NOMBRE_APP = "CalifiApp"
 OBJETIVO = "Registrar y consultar las calificaciones de un grupo desde la consola"
@@ -33,6 +35,8 @@ PARCIALES = 3
 alumnos = []          # HU-01: nombres de los alumnos del grupo
 calificaciones = {}   # HU-02: nombre -> [parcial 1, parcial 2, parcial 3]
 
+# Modo ejemplo: python src/main.py --ejemplo  (carga datos de práctica y NO guarda)
+MODO_EJEMPLO = "--ejemplo" in sys.argv
 
 # HU-01 Registrar alumnos
 def opcion_registrar():
@@ -202,20 +206,46 @@ def opcion_estadisticas():
     print("-" * 50)
 
 
+#HU-11 Corregir una calificación
+def opcion_corregir():
+    if sin_calificaciones():
+        return
+    texto = input("\nNombre del alumno: ")
+    nombre = buscar_alumno(alumnos, texto)
+    if nombre is None or nombre not in calificaciones:
+        print("  No encontré calificaciones de", texto.strip(), "(revisa la opción 5).")
+        return
+    print("  Calificaciones actuales de", nombre + ":", calificaciones[nombre])
+    parcial = input("  ¿Qué parcial corriges (1, 2 o 3)? ")
+    nueva = input("  Nueva calificación (0 a 10): ")
+    if corregir_calificacion(calificaciones, nombre, parcial, nueva):
+        print("  Corregido:", calificaciones[nombre])
+    else:
+        print("  No se corrigió: el parcial va de 1 a 3 y la calificación de 0 a 10.")
+        
+        
 # HU-07 Guardar y cargar los datos
 def guardar():
+    if MODO_EJEMPLO:
+        print("  (Modo ejemplo: no se guarda nada, tus datos reales están a salvo)")
+        return
     guardar_datos(RUTA_DATOS, alumnos, calificaciones)
     print("  (Datos guardados en data/califiapp.json)")
 
 
 def iniciar_datos():
-    datos = cargar_datos(RUTA_DATOS)
+    if MODO_EJEMPLO:
+        ruta, nombre_archivo = RUTA_EJEMPLO, "data/ejemplo_grupo.json"
+        print("*** MODO EJEMPLO: datos de práctica, no se guarda nada ***")
+    else:
+        ruta, nombre_archivo = RUTA_DATOS, "data/califiapp.json"
+    datos = cargar_datos(ruta)
     if datos is None:
-        print("¡Cuidado! data/califiapp.json está dañado. CalifiApp inicia vacía.")
+        print("¡Cuidado! ",nombre_archivo," está dañado. CalifiApp inicia vacía.")
         return
     alumnos.extend(datos["alumnos"])
     calificaciones.update(datos["calificaciones"])
-    print("Se cargaron", len(alumnos), "alumnos de data/califiapp.json")
+    print("Se cargaron", len(alumnos), "alumnos de ",nombre_archivo)
     
 
 # ==============================================================
@@ -238,6 +268,7 @@ def main():
         print("  7. Ver alumnos en riesgo         (HU-08)")
         print("  8. Exportar reporte a Excel      (HU-09)")
         print("  9. Estadísticas del grupo        (HU-10)")
+        print(" 10. Corregir una calificación     (HU-11)")
         print("  0. Salir")
         print("-" * 50)
 
@@ -263,10 +294,13 @@ def main():
             opcion_exportar()
         elif opcion == "9":
             opcion_estadisticas()
+        elif opcion == "10":
+            opcion_corregir()
+            guardar()
         elif opcion == "0":
             print("Gracias por usar " + NOMBRE_APP + ". ¡Hasta pronto!")
         else:
-            print("\nOpción no válida. Escribe un número del 0 al 9.")
+            print("\nOpción no válida. Escribe un número del 0 al 10.")
 
         if opcion != "0":
             input("\nPresiona ENTER para volver al menú...")

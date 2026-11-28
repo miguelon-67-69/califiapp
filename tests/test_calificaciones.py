@@ -166,5 +166,22 @@ class HU10EstadisticasDelGrupo(unittest.TestCase):
         self.assertEqual(datos["mas_alto"], ["Carla Ruiz", 9.5])
 
 
+class HU11CorregirCalificacion(unittest.TestCase):
+
+    def test_corrige_el_parcial_indicado(self):
+        calificaciones = {"Luis Pérez": [3.0, 5.0, 4.0]}
+        self.assertTrue(corregir_calificacion(calificaciones, "Luis Pérez", "1", "8"))
+        self.assertEqual(calificaciones["Luis Pérez"], [8.0, 5.0, 4.0])
+
+    def test_no_corrige_un_parcial_que_no_existe(self):
+        calificaciones = {"Luis Pérez": [3.0, 5.0, 4.0]}
+        self.assertFalse(corregir_calificacion(calificaciones, "Luis Pérez", "4", "8"))
+        self.assertEqual(calificaciones["Luis Pérez"], [3.0, 5.0, 4.0])
+
+    def test_no_corrige_con_calificacion_invalida(self):
+        calificaciones = {"Luis Pérez": [3.0, 5.0, 4.0]}
+        self.assertFalse(corregir_calificacion(calificaciones, "Luis Pérez", "2", "11"))
+        self.assertEqual(calificaciones["Luis Pérez"], [3.0, 5.0, 4.0])
+        
 if __name__ == "__main__":
     unittest.main(verbosity=2)

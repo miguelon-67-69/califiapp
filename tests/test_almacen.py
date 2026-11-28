@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
-from almacen import guardar_datos, cargar_datos, exportar_csv
+from almacen import guardar_datos, cargar_datos, exportar_csv, RUTA_DATOS, RUTA_EJEMPLO
 
 # Archivo SOLO para las pruebas: así nunca tocamos los datos reales del grupo.
 RUTA_PRUEBA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos_prueba.json")
@@ -59,6 +59,21 @@ class HU09ExportarCSV(unittest.TestCase):
         with open(RUTA_CSV_PRUEBA, "rb") as archivo:
             primeros_bytes = archivo.read(3)
         self.assertEqual(primeros_bytes, b"\xef\xbb\xbf")
+        
+class DatosDeEjemplo(unittest.TestCase):
+
+    def test_los_datos_de_ejemplo_son_validos(self):
+        datos = cargar_datos(RUTA_EJEMPLO)
+        self.assertIsNotNone(datos)
+        self.assertEqual(len(datos["alumnos"]), 8)
+        for nombre in datos["alumnos"]:
+            parciales = datos["calificaciones"][nombre]
+            self.assertEqual(len(parciales), 3)
+            for calificacion in parciales:
+                self.assertTrue(0 <= calificacion <= 10)
+
+    def test_ejemplo_y_reales_son_archivos_distintos(self):
+        self.assertNotEqual(RUTA_EJEMPLO, RUTA_DATOS)
         
 if __name__ == "__main__":
     unittest.main(verbosity=2)

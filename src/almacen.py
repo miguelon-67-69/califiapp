@@ -9,6 +9,7 @@ import os
 CARPETA_SRC = os.path.dirname(os.path.abspath(__file__))
 RUTA_DATOS = os.path.join(CARPETA_SRC, "..", "data", "califiapp.json")
 RUTA_REPORTE  = os.path.join(CARPETA_SRC, "..", "data", "reporte_grupo.csv")
+RUTA_EJEMPLO = os.path.join(CARPETA_SRC, "..", "data", "ejemplo_grupo.json")
 
 def datos_vacios():
     return {"alumnos": [], "calificaciones": {}}

@@ -133,3 +133,15 @@ def estadisticas(calificaciones):
         "mas_bajo": [filas[0][0], filas[0][4]],
         "mas_alto": [filas[-1][0], filas[-1][4]],
     }
+    
+    
+# HU-11 Corregir una calificación
+def corregir_calificacion(calificaciones, nombre, texto_parcial, texto_calificacion):
+    if texto_parcial not in ["1", "2", "3"]:
+        return False
+    calificacion = validar_calificacion(texto_calificacion)
+    if calificacion is None:
+        return False
+    posicion = int(texto_parcial) - 1
+    calificaciones[nombre][posicion] = calificacion
+    return True
