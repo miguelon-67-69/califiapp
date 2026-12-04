@@ -145,3 +145,14 @@ def corregir_calificacion(calificaciones, nombre, texto_parcial, texto_calificac
     posicion = int(texto_parcial) - 1
     calificaciones[nombre][posicion] = calificacion
     return True
+
+
+#Hu-12 Eliminar alumnos de la lista
+def eliminar_alumno (alumnos,calificaciones,nombre):
+    registrado=buscar_alumno(alumnos,nombre)
+    if registrado==None:
+        return False
+    alumnos.remove(registrado)
+    if registrado in calificaciones:
+        del calificaciones[registrado]
+    return True

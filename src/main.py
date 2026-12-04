@@ -22,7 +22,7 @@ from calificaciones import (LIMITE_ALUMNOS, registrar_alumno, validar_calificaci
                             promedio_grupal, lista_ordenada, linea_lista,
                             buscar_alumno,alumnos_sin_calificar,
                             alumnos_en_riesgo, ENCABEZADO_REPORTE, filas_reporte,
-                            estadisticas,corregir_calificacion)
+                            estadisticas,corregir_calificacion,eliminar_alumno)
 
 from almacen import RUTA_DATOS, guardar_datos, cargar_datos, RUTA_REPORTE, exportar_csv
 from almacen import RUTA_EJEMPLO
@@ -224,6 +224,20 @@ def opcion_corregir():
         print("  No se corrigió: el parcial va de 1 a 3 y la calificación de 0 a 10.")
         
         
+#HU-12 Eliminar alumnos
+def opcion_eliminar():
+    if len(alumnos)==0:
+        print("\nAun no hay alumnos registrados")
+        return
+    texto = input("\nNombre del alumno a eliminar: ")
+    registrado = buscar_alumno(alumnos, texto)
+    if registrado is None:
+        print("  No encontré a", texto.strip(), "en el grupo (revisa la opción 5).")
+        return
+    if eliminar_alumno(alumnos, calificaciones, registrado):
+        print("  Alumno", registrado, "eliminado del grupo y de sus calificaciones.")
+
+
 # HU-07 Guardar y cargar los datos
 def guardar():
     if MODO_EJEMPLO:
@@ -269,6 +283,7 @@ def main():
         print("  8. Exportar reporte a Excel      (HU-09)")
         print("  9. Estadísticas del grupo        (HU-10)")
         print(" 10. Corregir una calificación     (HU-11)")
+        print(" 11. Eliminar a un alumno          (HU-12)")
         print("  0. Salir")
         print("-" * 50)
 
@@ -297,10 +312,13 @@ def main():
         elif opcion == "10":
             opcion_corregir()
             guardar()
+        elif opcion == "11":
+            opcion_eliminar()
+            guardar()
         elif opcion == "0":
             print("Gracias por usar " + NOMBRE_APP + ". ¡Hasta pronto!")
         else:
-            print("\nOpción no válida. Escribe un número del 0 al 10.")
+            print("\nOpción no válida. Escribe un número del 0 al 11.")
 
         if opcion != "0":
             input("\nPresiona ENTER para volver al menú...")

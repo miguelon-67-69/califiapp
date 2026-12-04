@@ -183,5 +183,21 @@ class HU11CorregirCalificacion(unittest.TestCase):
         self.assertFalse(corregir_calificacion(calificaciones, "Luis Pérez", "2", "11"))
         self.assertEqual(calificaciones["Luis Pérez"], [3.0, 5.0, 4.0])
         
+
+class HU12EliminarAlumno(unittest.TestCase):
+
+    def test_elimina_alumno_y_sus_calificaciones(self):
+        alumnos = ["Ana López", "Luis Pérez"]
+        calificaciones = {"Ana López": [8.0, 9.0, 10.0], "Luis Pérez": [7.0, 7.0, 7.0]}
+        self.assertTrue(eliminar_alumno(alumnos, calificaciones, "ana lópez"))
+        self.assertEqual(alumnos, ["Luis Pérez"])
+        self.assertNotIn("Ana López", calificaciones)
+
+    def test_eliminar_alumno_inexistente_regresa_false(self):
+        alumnos = ["Ana López"]
+        calificaciones = {}
+        self.assertFalse(eliminar_alumno(alumnos, calificaciones, "Pedro"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
