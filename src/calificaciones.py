@@ -156,3 +156,19 @@ def eliminar_alumno (alumnos,calificaciones,nombre):
     if registrado in calificaciones:
         del calificaciones[registrado]
     return True
+
+
+#HU-13 Corregir nombre de un alumno
+def corregir_nombre(alumnos, calificaciones, nombre_actual, nuevo_nombre):
+    registrado = buscar_alumno(alumnos, nombre_actual)
+    nuevo_nombre = nuevo_nombre.strip()
+    if registrado is None or nuevo_nombre == "":
+        return False
+    # Si cambia el texto a otro alumno que ya existe, se rechaza
+    if registrado.lower() != nuevo_nombre.lower() and nombre_repetido(alumnos, nuevo_nombre):
+        return False
+    posicion = alumnos.index(registrado)
+    alumnos[posicion] = nuevo_nombre
+    if registrado in calificaciones:
+        calificaciones[nuevo_nombre] = calificaciones.pop(registrado)
+    return True

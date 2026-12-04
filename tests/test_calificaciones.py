@@ -199,5 +199,27 @@ class HU12EliminarAlumno(unittest.TestCase):
         self.assertFalse(eliminar_alumno(alumnos, calificaciones, "Pedro"))
 
 
+class HU13CorregirNombre(unittest.TestCase):
+
+    def test_corrige_nombre_y_conserva_calificaciones(self):
+        alumnos = ["ana lópez", "Luis Pérez"]
+        calificaciones = {"ana lópez": [8.0, 9.0, 10.0]}
+        self.assertTrue(corregir_nombre(alumnos, calificaciones, "ana lópez", "Ana López"))
+        self.assertEqual(alumnos, ["Ana López", "Luis Pérez"])
+        self.assertEqual(calificaciones, {"Ana López": [8.0, 9.0, 10.0]})
+
+    def test_no_permite_nombre_repetido_de_otro_alumno(self):
+        alumnos = ["Ana López", "Luis Pérez"]
+        calificaciones = {"Ana López": [8.0, 9.0, 10.0]}
+        self.assertFalse(corregir_nombre(alumnos, calificaciones, "Ana López", "luis pérez"))
+        self.assertEqual(alumnos, ["Ana López", "Luis Pérez"])
+
+    def test_no_permite_nombre_vacio_o_alumno_inexistente(self):
+        alumnos = ["Ana López"]
+        calificaciones = {}
+        self.assertFalse(corregir_nombre(alumnos, calificaciones, "Ana López", "   "))
+        self.assertFalse(corregir_nombre(alumnos, calificaciones, "Pedro", "Pedro Páramo"))
+
+        
 if __name__ == "__main__":
     unittest.main(verbosity=2)
